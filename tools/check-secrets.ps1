@@ -21,11 +21,33 @@ if ($Staged) {
 } else {
   $files = @(Get-ChildItem -LiteralPath $root -Recurse -File -Force | ForEach-Object { $_.FullName.Substring($root.Length + 1).Replace('\', '/') } | Where-Object { $_ -notmatch '^(\.git|public|resources)/' })
 }
+# Office files are zip archives: read the text of every XML part, properties included.
+function Get-OfficeText($f) {
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  $tmp = $null
+  if ($Staged) {
+    $tmp = (git -C $root checkout-index --temp -- $f).Split("`t")[0]
+    $file = Join-Path $root $tmp
+  } else { $file = Join-Path $root $f }
+  try {
+    $zip = [IO.Compression.ZipFile]::OpenRead($file)
+    try {
+      $all = foreach ($e in $zip.Entries | Where-Object { $_.FullName -match '\.(xml|rels)$' }) {
+        $r = New-Object IO.StreamReader($e.Open())
+        $x = $r.ReadToEnd(); $r.Close()
+        ($x -replace '</(w:p|a:p|si)>', "`n" -replace '<[^>]+>', '')
+        [regex]::Matches($x, 'Target="([^"]+)"') | ForEach-Object { $_.Groups[1].Value }
+      }
+    } finally { $zip.Dispose() }
+    $all -join "`n"
+  } finally { if ($tmp) { Remove-Item -LiteralPath (Join-Path $root $tmp) -Force } }
+}
 $hits = @()
 foreach ($f in $files) {
   if ($skip -contains $f) { continue }
   if ($f -match '(?i)(^|/)\.env($|\.)|\.(pfx|p12|key|pem|kdbx)$') { $hits += "$f : file type that usually holds secrets"; continue }
-  $text = if ($Staged) { (git -C $root show ":$f") -join "`n" } else { Get-Content -LiteralPath (Join-Path $root $f) -Raw }
+  if ($f -match '(?i)\.(docx|xlsx|pptx)$') { $text = Get-OfficeText $f }
+  else { $text = if ($Staged) { (git -C $root show ":$f") -join "`n" } else { Get-Content -LiteralPath (Join-Path $root $f) -Raw } }
   if (-not $text) { continue }
   foreach ($r in $rules.GetEnumerator()) { if ($text -match $r.Value) { $hits += "$f : $($r.Key)" } }
 }
