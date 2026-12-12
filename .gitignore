@@ -13,3 +13,5 @@ resources/
 .hugo_build.lock
 __pycache__/
 .venv/
+# Office lock files
+~$*
