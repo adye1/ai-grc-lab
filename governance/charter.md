@@ -1,12 +1,12 @@
 # AI Governance Charter
 
-Status: **draft**. Organization: a fictional federal agency (`corp.lab.internal`), mock data only.
+Status: **draft**. Organization: a fictional defense contractor handling CUI (`corp.lab.internal`), mock data only.
 
 Replace each `TODO` with your decision. The prompts are questions an interviewer is likely to ask.
 
 ## 1. Purpose
 
-TODO: Why does this agency need AI governance, in two sentences? Name one benefit it wants and one harm it will not accept.
+TODO: Why does this company need AI governance, in two sentences? Name one benefit it wants and one harm it will not accept. May AI process CUI?
 
 ## 2. Scope
 
