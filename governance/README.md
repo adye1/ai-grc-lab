@@ -1,6 +1,9 @@
 # Governance
 
-- `charter.docx`: establishes the AI Governance Program, the AI Board and the AI GRC group.
-- `ai-governance-policy.docx`: the rules: principles, roles, risk tiers, intake, exceptions, training and framework mapping.
+| Document | PDF | Word |
+|---|---|---|
+| Charter: establishes the program, the AI Board and the AI GRC group | [PDF](charter.pdf) | [docx](charter.docx) |
+| Policy: principles, roles, risk tiers, intake, exceptions, training, framework mapping | [PDF](ai-governance-policy.pdf) | [docx](ai-governance-policy.docx) |
+| Intake process flowchart (also Appendix B of the policy) | | [docx](ai-intake-flowchart.docx) |
 
-Both are drafts about a fictional organization, using mock data.
+Written for a fictional organization. The signature block is intentionally blank.
